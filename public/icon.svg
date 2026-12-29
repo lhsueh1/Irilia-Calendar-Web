@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- White background, same style as aday.irilia.app -->
+  <rect width="100" height="100" fill="white"/>
+  <!-- "Not sure" meal icon from the app -->
+  <g fill="none" stroke="#A35A1F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M38 22h24c5.5 0 8 6.500 4.300 10.300L54.200 44.600a6 6 0 0 1-8.400 0L33.700 32.300C30 28.500 32.500 22 38 22z" fill="#A35A1F"/>
+    <path d="M50 46v13"/>
+    <path d="M50 59c0 10-7.500 16.500-17.500 16.500S15 69 15 60"/>
+    <path d="M50 59c0 10 7.500 16.500 17.500 16.500S85 69 85 60"/>
+  </g>
+</svg>

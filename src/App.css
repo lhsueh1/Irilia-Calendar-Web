@@ -1,0 +1,93 @@
+/* Same structure as aday.irilia.app, in the Irilia Calendar app's colors */
+:root {
+  --accent: #4B635F;
+  --accent-hover: #6B827E;
+  --accent-soft: #CFDCD9;
+  --warm-cream: #E8F3F1;
+  --off-white: #FBFDFC;
+  --soft-gray: #96B1AC;
+  --text-primary: #22302D;
+  --text-secondary: #5A6F6B;
+  --on-accent: #FFFFFF;
+  --shadow-soft: 0 8px 24px rgba(75, 99, 95, 0.08);
+  --shadow-floating: 0 12px 32px rgba(75, 99, 95, 0.12);
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --nav-bg: rgba(255, 255, 255, 0.8);
+  --bg-primary: var(--off-white);
+  --bg-secondary: var(--warm-cream);
+
+  /* Extra app colors */
+  --pink: #EACAEE;
+  --mint: #E8F3F1;
+  --line: #96B1AC;
+  --type-cook: #6B3FA0;
+  --type-out: #2A7D4E;
+  --type-left: #DB4C93;
+  --type-unsure: #A35A1F;
+}
+
+.dark {
+  --accent: #96B1AC;
+  --accent-hover: #6B827E;
+  --accent-soft: #34433F;
+  --warm-cream: #1a1a1a;
+  --off-white: #121212;
+  --soft-gray: #6B6B6B;
+  --text-primary: #E8E8E8;
+  --text-secondary: #A0A0A0;
+  --on-accent: #12201D;
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-floating: 0 12px 32px rgba(0, 0, 0, 0.4);
+  --card-bg: rgba(40, 40, 40, 0.9);
+  --nav-bg: rgba(30, 30, 30, 0.9);
+  --bg-primary: #121212;
+  --bg-secondary: #1a1a1a;
+
+  --pink: #7A5480;
+  --mint: #1E2725;
+  --line: #4B635F;
+  --type-cook: #B79AE0;
+  --type-out: #7BC79A;
+  --type-left: #F08CBE;
+  --type-unsure: #E0A36E;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+html {
+  font-family: 'Huninn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+body {
+  font-family: 'Huninn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
