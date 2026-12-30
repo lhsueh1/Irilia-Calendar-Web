@@ -11,6 +11,7 @@ function Navbar() {
     <nav className="navbar">
       <div className="navbar-container">
         <Link to="/" className="navbar-logo">
+          <img src="/icon-192.png" alt="" className="navbar-icon" width="32" height="32" />
           {t('appName')}
         </Link>
         <div className="navbar-controls">

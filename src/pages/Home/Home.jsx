@@ -1,127 +1,15 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../../hooks/useLanguage'
-import PlanIcon from '../../components/PlanIcon/PlanIcon'
 import './Home.css'
 
-// A sample two weeks for the calendar illustration: [day, your plan, their plan]
-const sampleDays = [
-  [1, 'home', 'todo'], [2, null, null], [3, 'out', 'out'], [4, null, 'home'],
-  [5, 'todo', null], [6, 'home', 'home'], [7, null, null],
-  [8, 'unsure', 'home'], [9, null, null], [10, 'home', null], [11, null, 'out'],
-  [12, 'home', 'home'], [13, null, null], [14, 'todo', 'todo'],
-]
-
-const planTypes = ['home', 'out', 'todo', 'unsure']
-
-function CalendarArt() {
-  const { t } = useLanguage()
-  return (
-    <div className="art-panel" aria-hidden="true">
-      <div className="mini-cal">
-        <div className="mini-cal-head">
-          {['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map((d) => (
-            <span key={d}>{t(`day_${d}`)}</span>
-          ))}
-        </div>
-        <div className="mini-cal-grid">
-          {sampleDays.map(([n, mine, theirs]) => (
-            <div key={n} className={`mini-cal-day ${n === 12 ? 'is-today' : ''}`}>
-              <span className="mini-cal-num">{n}</span>
-              <span className="mini-cal-plans">
-                {mine && <span className="plan-dot dot-me"><PlanIcon type={mine} size={13} /></span>}
-                {theirs && <span className="plan-dot dot-them"><PlanIcon type={theirs} size={13} /></span>}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function TypesArt() {
-  const { t } = useLanguage()
-  return (
-    <div className="art-panel" aria-hidden="true">
-      <div className="type-grid">
-        {planTypes.map((type) => (
-          <div key={type} className="type-tile">
-            <PlanIcon type={type} size={56} className={`type-${type}`} />
-            <span>{t(`type_${type}`)}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function ShoppingArt() {
-  const { t } = useLanguage()
-  return (
-    <div className="art-panel" aria-hidden="true">
-      <div className="trip-card">
-        <div className="trip-head">
-          <PlanIcon type="todo" size={22} />
-          <span>{t('artTripTitle')}</span>
-        </div>
-        {['artTrip1', 'artTrip2', 'artTrip3', 'artTrip4'].map((key, i) => (
-          <div key={key} className={`trip-row ${i < 2 ? 'is-done' : ''}`}>
-            <span className="trip-check" />
-            <span>{t(key)}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function SharingArt() {
-  const { t } = useLanguage()
-  return (
-    <div className="art-panel" aria-hidden="true">
-      <div className="share-card">
-        <div className="share-row">
-          <span className="avatar avatar-me">M</span>
-          <span className="share-name">Mia</span>
-          <span className="share-role">{t('artYou')}</span>
-        </div>
-        <div className="share-row">
-          <span className="avatar avatar-them">L</span>
-          <span className="share-name">Leo</span>
-          <span className="share-role">{t('artCanEdit')}</span>
-        </div>
-        <div className="share-row share-empty">
-          <span className="avatar avatar-empty">+</span>
-          <span className="share-name">{t('artInvite')}</span>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function ColorsArt() {
-  return (
-    <div className="art-panel" aria-hidden="true">
-      <div className="swatch-row">
-        {['#4B635F', '#EACAEE', '#CBE3F9', '#BFEBD9', '#FFD6BC', '#DFD5F8'].map((c) => (
-          <span key={c} className="swatch" style={{ background: c }} />
-        ))}
-      </div>
-      <div className="swatch-icons">
-        {['home', 'out', 'todo', 'unsure'].map((type) => (
-          <PlanIcon key={type} type={type} size={40} className={`type-${type}`} />
-        ))}
-      </div>
-    </div>
-  )
-}
-
+// Screens from the app's design, at 2x (780 x 1688)
 const features = [
-  { key: 'feature1', Art: CalendarArt },
-  { key: 'feature2', Art: TypesArt },
-  { key: 'feature3', Art: ShoppingArt },
-  { key: 'feature4', Art: SharingArt },
-  { key: 'feature5', Art: ColorsArt },
+  { key: 'feature1', src: '/screens/calendar.webp' },
+  { key: 'feature2', src: '/screens/day.webp' },
+  { key: 'feature3', src: '/screens/types.webp' },
+  { key: 'feature4', src: '/screens/lists.webp' },
+  { key: 'feature5', src: '/screens/sharing.webp' },
+  { key: 'feature6', src: '/screens/settings.webp' },
 ]
 
 function Home() {
@@ -161,9 +49,13 @@ function Home() {
       {/* Hero Section */}
       <section className="hero-section">
         <div className="home-card">
-          <div className="title-decoration">
-            <PlanIcon type="unsure" size={56} className="title-icon" />
-          </div>
+          <img
+            src="/app-icon-512.png"
+            alt={t('appIconAlt')}
+            className="hero-icon"
+            width="512"
+            height="512"
+          />
           <h1 className="home-title">{t('appName')}</h1>
           <p className="home-subtitle">{t('homeSubtitle')}</p>
 
@@ -180,13 +72,21 @@ function Home() {
       <section className="intro-section">
         <div className="intro-container">
           <div className="feature-grid">
-            {features.map(({ key, Art }, i) => (
+            {features.map(({ key, src }, i) => (
               <div key={key} className={`feature-card ${i % 2 ? 'feature-card-reverse' : ''}`}>
                 <div className="feature-image">
-                  <Art />
+                  <img
+                    src={src}
+                    alt={t(`${key}Alt`)}
+                    className="screenshot-img"
+                    width="780"
+                    height="1688"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
                 <div className="feature-content">
-                  <h3 className="feature-title">{t(`${key}Title`)}</h3>
+                  <h2 className="feature-title">{t(`${key}Title`)}</h2>
                   <p className="feature-text">{t(`${key}Text`)}</p>
                 </div>
               </div>
@@ -195,7 +95,7 @@ function Home() {
 
           {/* Download CTA */}
           <div className="download-section">
-            <h3 className="download-title">{t('downloadTitle')}</h3>
+            <h2 className="download-title">{t('downloadTitle')}</h2>
             <div className="download-buttons">
               <a href="#" className="download-button">
                 <img src="/app-store-badge.svg" alt="Download on the App Store" className="store-badge" />
